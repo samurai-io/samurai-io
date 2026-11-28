@@ -12,17 +12,38 @@
 </head>
 <body>
   <div class="reading-progress" aria-hidden="true"><span></span></div>
-  <section class="cinematic-intro" id="cinematic-intro" role="dialog" aria-modal="true" aria-label="Cinematic profile intro" aria-hidden="true">
+  <section class="cinematic-intro" id="cinematic-intro" role="dialog" aria-modal="true" aria-label="Sanjay and Zoro three-sword mirror slash intro" aria-hidden="true">
     <img class="intro-backdrop" src="assets/cinematic-intro.png" alt="" fetchpriority="high">
     <div class="intro-vignette" aria-hidden="true"></div>
     <div class="intro-curtain intro-curtain-top" aria-hidden="true"></div>
     <div class="intro-curtain intro-curtain-bottom" aria-hidden="true"></div>
     <div class="intro-slash" aria-hidden="true"></div>
+    <div class="intro-sword-scene" aria-hidden="true">
+      <svg class="intro-z-mark intro-zoro-cut" viewBox="0 0 640 400" preserveAspectRatio="none">
+        <path class="intro-z-glow" pathLength="1" d="M65 76 H548 L105 322 H575" />
+        <path class="intro-z-edge" pathLength="1" d="M65 76 H548 L105 322 H575" />
+        <path class="intro-z-core" pathLength="1" d="M65 76 H548 L105 322 H575" />
+        <path class="intro-triple-cut intro-triple-one" pathLength="1" d="M100 300 L505 85" />
+        <path class="intro-triple-cut intro-triple-two" pathLength="1" d="M130 320 L535 105" />
+        <path class="intro-triple-cut intro-triple-three" pathLength="1" d="M160 340 L565 125" />
+      </svg>
+      <svg class="intro-z-mark intro-sanjay-cut" viewBox="0 0 640 400" preserveAspectRatio="none">
+        <g transform="translate(640 0) scale(-1 1)">
+          <path class="intro-z-glow" pathLength="1" d="M65 76 H548 L105 322 H575" />
+          <path class="intro-z-edge" pathLength="1" d="M65 76 H548 L105 322 H575" />
+          <path class="intro-z-core" pathLength="1" d="M65 76 H548 L105 322 H575" />
+          <path class="intro-triple-cut intro-triple-one" pathLength="1" d="M100 300 L505 85" />
+          <path class="intro-triple-cut intro-triple-two" pathLength="1" d="M130 320 L535 105" />
+          <path class="intro-triple-cut intro-triple-three" pathLength="1" d="M160 340 L565 125" />
+        </g>
+      </svg>
+    </div>
+    <div class="intro-impact" aria-hidden="true"></div>
     <div class="intro-copy">
-      <p class="intro-kicker"><span></span> A ZORO-INSPIRED SECURITY JOURNEY <span></span></p>
-      <h1 class="intro-title"><span>THREE SWORDS.</span><em>ONE CLEAR GOAL.</em></h1>
+      <p class="intro-kicker"><span></span> SANJAY × ZORO · 三刀流 <span></span></p>
+      <h1 class="intro-title"><span>THREE-SWORD STYLE</span><em>Z × MIRROR CUT</em></h1>
       <p class="intro-name">SANJAY S. <span>·</span> SECURITY ANALYST</p>
-      <p class="intro-subtitle">Assess risk. Find the flaw. Protect what matters.</p>
+      <p class="intro-subtitle">Two swordsmen. Three blades. One mirrored strike.</p>
       <button class="intro-enter" id="enter-profile" type="button">ENTER THE DOJO <span aria-hidden="true">↗</span></button>
     </div>
     <button class="intro-skip" id="skip-intro" type="button">SKIP INTRO <span aria-hidden="true">ESC</span></button>

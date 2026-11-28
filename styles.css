@@ -87,10 +87,25 @@ body.intro-active{overflow:hidden}
 .intro-curtain-top{top:0;transform:translateY(-105%);border-bottom:1px solid #b8ef5240}
 .intro-curtain-bottom{bottom:0;transform:translateY(105%);border-top:1px solid #ef634736}
 .intro-slash{position:absolute;z-index:2;left:-140%;top:48%;width:145%;height:clamp(5px,.9vw,13px);opacity:0;transform:rotate(-13deg);background:linear-gradient(90deg,transparent 0%,rgba(184,239,82,.25) 26%,#efffcd 48%,rgba(239,99,71,.7) 54%,transparent 75%);filter:blur(2px);box-shadow:0 0 35px #b8ef52aa,0 0 65px #ef634755;pointer-events:none}
+.intro-sword-scene{position:absolute;inset:6% 0 30%;z-index:2;pointer-events:none;mix-blend-mode:screen}
+.intro-z-mark{position:absolute;top:0;width:52%;height:100%;overflow:visible;opacity:0}
+.intro-zoro-cut{left:0}
+.intro-sanjay-cut{right:0}
+.intro-z-mark path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke}
+.intro-z-glow{stroke:#aaff5b;stroke-width:28;opacity:.5;filter:drop-shadow(0 0 10px #b8ef52) drop-shadow(0 0 22px #b8ef52)}
+.intro-z-edge{stroke:#b8ef52;stroke-width:9;opacity:.86;filter:drop-shadow(0 0 8px #b8ef52)}
+.intro-z-core{stroke:#f1ffd7;stroke-width:2.8;opacity:.96}
+.intro-triple-cut{stroke:#eaffc9;stroke-width:2.4;opacity:.82;filter:drop-shadow(0 0 7px #b8ef52)}
+.intro-sanjay-cut .intro-z-glow{stroke:#ff7455;filter:drop-shadow(0 0 10px #ef6347) drop-shadow(0 0 22px #ef6347)}
+.intro-sanjay-cut .intro-z-edge{stroke:#ef6347;filter:drop-shadow(0 0 8px #ef6347)}
+.intro-sanjay-cut .intro-triple-cut{stroke:#ffe0c4;filter:drop-shadow(0 0 7px #ef6347)}
+.intro-impact{position:absolute;inset:0;z-index:2;opacity:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(ellipse at 50% 48%,rgba(239,255,216,.78),rgba(184,239,82,.13) 13%,transparent 49%)}
+.intro-impact:before{content:"";position:absolute;left:50%;top:48%;width:min(60vw,70vh);aspect-ratio:1;border:1px solid #efffdcaa;border-radius:50%;box-shadow:0 0 22px #b8ef5277,inset 0 0 18px #b8ef5233;opacity:0;transform:translate(-50%,-50%) scale(.16)}
 .intro-copy{position:absolute;z-index:5;left:50%;bottom:clamp(76px,13vh,128px);width:min(860px,calc(100% - 40px));text-align:center;transform:translate(-50%,18px);opacity:0;color:var(--cream)}
 .intro-kicker{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 14px;color:#d3dec4;font:9px var(--mono);letter-spacing:.24em}
 .intro-kicker span{width:25px;height:1px;background:var(--green);box-shadow:0 0 10px #b8ef52}
 .intro-title{display:flex;flex-direction:column;margin:0;font:500 clamp(33px,6.6vw,82px)/.94 var(--sans);letter-spacing:.11em;text-shadow:0 5px 35px #000b}
+.intro-title>span{font-size:clamp(.48em,4.8vw,.76em);letter-spacing:.06em}
 .intro-title em{margin-top:9px;color:var(--green);font:italic 400 clamp(26px,5vw,62px)/1 var(--serif);letter-spacing:.015em}
 .intro-name{margin:19px 0 0;color:#fff;font:10px var(--mono);letter-spacing:.23em;text-shadow:0 2px 10px #000}
 .intro-name span{color:var(--red);padding:0 6px}
@@ -110,13 +125,25 @@ body.intro-active{overflow:hidden}
   .cinematic-intro.is-playing .intro-backdrop{animation:introCamera 7.2s cubic-bezier(.16,.68,.18,1) both}
   .cinematic-intro.is-playing .intro-curtain-top{animation:curtainTop .85s cubic-bezier(.22,.7,.22,1) .12s both}
   .cinematic-intro.is-playing .intro-curtain-bottom{animation:curtainBottom .85s cubic-bezier(.22,.7,.22,1) .12s both}
-  .cinematic-intro.is-playing .intro-slash{animation:swordFlash .86s cubic-bezier(.2,.65,.25,1) 1.35s both}
+  .cinematic-intro.is-playing .intro-slash{animation:swordFlash .86s cubic-bezier(.2,.65,.25,1) 2.62s both}
+  .cinematic-intro.is-playing .intro-zoro-cut{animation:zMarkReveal 1.4s cubic-bezier(.16,.72,.2,1) 1.05s both}
+  .cinematic-intro.is-playing .intro-sanjay-cut{animation:zMarkMirrorReveal 1.4s cubic-bezier(.16,.72,.2,1) 1.72s both}
+  .cinematic-intro.is-playing .intro-zoro-cut .intro-z-glow,.cinematic-intro.is-playing .intro-zoro-cut .intro-z-edge,.cinematic-intro.is-playing .intro-zoro-cut .intro-z-core{animation:drawBlade .65s cubic-bezier(.2,.65,.25,1) 1.12s both}
+  .cinematic-intro.is-playing .intro-sanjay-cut .intro-z-glow,.cinematic-intro.is-playing .intro-sanjay-cut .intro-z-edge,.cinematic-intro.is-playing .intro-sanjay-cut .intro-z-core{animation:drawBlade .65s cubic-bezier(.2,.65,.25,1) 1.79s both}
+  .cinematic-intro.is-playing .intro-zoro-cut .intro-triple-one{animation:drawBlade .4s ease-out 1.42s both}
+  .cinematic-intro.is-playing .intro-zoro-cut .intro-triple-two{animation:drawBlade .4s ease-out 1.51s both}
+  .cinematic-intro.is-playing .intro-zoro-cut .intro-triple-three{animation:drawBlade .4s ease-out 1.60s both}
+  .cinematic-intro.is-playing .intro-sanjay-cut .intro-triple-one{animation:drawBlade .4s ease-out 2.09s both}
+  .cinematic-intro.is-playing .intro-sanjay-cut .intro-triple-two{animation:drawBlade .4s ease-out 2.18s both}
+  .cinematic-intro.is-playing .intro-sanjay-cut .intro-triple-three{animation:drawBlade .4s ease-out 2.27s both}
+  .cinematic-intro.is-playing .intro-impact{animation:impactFlash .48s ease-out 2.85s both}
+  .cinematic-intro.is-playing .intro-impact:before{animation:impactRing .68s cubic-bezier(.12,.72,.2,1) 2.85s both}
   .cinematic-intro.is-playing .intro-copy{animation:introCopyIn .8s cubic-bezier(.16,.75,.2,1) .62s both}
-  .cinematic-intro.is-playing .intro-kicker{animation:introElementIn .65s ease .85s both}
-  .cinematic-intro.is-playing .intro-title{animation:introTitleIn 1.05s cubic-bezier(.16,.75,.2,1) 1.35s both}
-  .cinematic-intro.is-playing .intro-name{animation:introElementIn .65s ease 2.45s both}
-  .cinematic-intro.is-playing .intro-subtitle{animation:introElementIn .65s ease 2.85s both}
-  .cinematic-intro.is-playing .intro-enter{animation:introElementIn .55s ease 3.55s both}
+  .cinematic-intro.is-playing .intro-kicker{animation:introElementIn .65s ease 3.05s both}
+  .cinematic-intro.is-playing .intro-title{animation:introTitleIn 1.05s cubic-bezier(.16,.75,.2,1) 3.34s both}
+  .cinematic-intro.is-playing .intro-name{animation:introElementIn .65s ease 4.15s both}
+  .cinematic-intro.is-playing .intro-subtitle{animation:introElementIn .65s ease 4.48s both}
+  .cinematic-intro.is-playing .intro-enter{animation:introElementIn .55s ease 5.02s both}
   .cinematic-intro.is-playing .intro-progress span{animation:introProgress 7.2s linear both}
   .intro-skip,.intro-enter{transition:background .25s,color .25s,border-color .25s,box-shadow .25s,transform .25s}
 }
@@ -124,11 +151,18 @@ body.intro-active{overflow:hidden}
 @keyframes curtainTop{to{transform:translateY(0)}}
 @keyframes curtainBottom{to{transform:translateY(0)}}
 @keyframes swordFlash{0%{left:-140%;opacity:0}12%{opacity:1}60%{opacity:.9}100%{left:140%;opacity:0}}
+@keyframes zMarkReveal{0%{opacity:0;transform:translateX(-1.5%) scale(.96)}14%{opacity:1}78%{opacity:1}100%{opacity:0;transform:translateX(1.5%) scale(1.02)}}
+@keyframes zMarkMirrorReveal{0%{opacity:0;transform:translateX(1.5%) scale(.96)}14%{opacity:1}78%{opacity:1}100%{opacity:0;transform:translateX(-1.5%) scale(1.02)}}
+@keyframes drawBlade{0%{stroke-dashoffset:1;opacity:.35}70%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:1}}
+@keyframes impactFlash{0%{opacity:0}24%{opacity:.95}100%{opacity:0}}
+@keyframes impactRing{0%{opacity:.9;transform:translate(-50%,-50%) scale(.16)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.55)}}
 @keyframes introCopyIn{to{opacity:1;transform:translate(-50%,0)}}@keyframes introElementIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @keyframes introTitleIn{0%{opacity:0;transform:translateY(18px) scale(.97);letter-spacing:.22em;filter:blur(5px)}100%{opacity:1;transform:translateY(0) scale(1);letter-spacing:.11em;filter:blur(0)}}
 @keyframes introProgress{to{transform:scaleX(1)}}
 @media(max-width:700px){
   .intro-backdrop{object-position:50% center}
+  .intro-sword-scene{inset:15% -7% 33%}
+  .intro-z-mark{width:58%}
   .intro-copy{bottom:clamp(74px,13vh,110px);width:calc(100% - 28px)}
   .intro-title{font-size:clamp(27px,8vw,48px);letter-spacing:.07em}
   .intro-title em{font-size:clamp(23px,7vw,38px)}
@@ -139,7 +173,7 @@ body.intro-active{overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){
   .cinematic-intro,.cinematic-intro.is-ending{transition:none}
-  .intro-backdrop,.intro-curtain,.intro-slash,.intro-copy,.intro-kicker,.intro-title,.intro-name,.intro-subtitle,.intro-enter,.intro-progress span{animation:none!important;filter:none!important}
+  .intro-backdrop,.intro-curtain,.intro-slash,.intro-sword-scene,.intro-impact,.intro-copy,.intro-kicker,.intro-title,.intro-name,.intro-subtitle,.intro-enter,.intro-progress span{animation:none!important;filter:none!important}
   .intro-backdrop{transform:none;filter:brightness(.7)}
   .intro-curtain-top,.intro-curtain-bottom{transform:translateY(0)}
   .intro-slash{display:none}
